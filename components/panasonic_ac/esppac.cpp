@@ -64,6 +64,12 @@ void PanasonicAC::read_data() {
 
 void PanasonicAC::update_outside_temperature(int8_t raw_temperature) {
   ESP_LOGV(TAG, "Received outside temperature %d", raw_temperature);
+
+  if (raw_temperature == TEMPERATURE_NAN && this->outside_temperature_sensor_ != nullptr) {
+    this->outside_temperature_sensor_->publish_state(NAN);
+    return;
+  }
+
   const int temperature = raw_temperature + this->outside_temperature_offset_;
 
   if (temperature > TEMPERATURE_THRESHOLD || temperature < TEMPERATURE_MINIMUM) {

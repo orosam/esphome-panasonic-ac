@@ -558,6 +558,7 @@ void PanasonicACWLAN::handle_packet() {
     update_current_temperature((int8_t) this->rx_buffer_[62]);
     if (this->rx_buffer_[66] == 0x7E) {
       ESP_LOGV(TAG, "Outside temperature not available");  // Sent by CS-Z35ZKEW while it is off
+      update_outside_temperature(TEMPERATURE_NAN);
     } else {
       update_outside_temperature((int8_t) this->rx_buffer_[66]);  // Set current (outside) temperature
     }

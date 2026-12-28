@@ -26,6 +26,7 @@ static const float TEMPERATURE_TOLERANCE = 2;  // The tolerance to allow when ch
 static const uint8_t TEMPERATURE_THRESHOLD =
     100;  // Maximum temperature the AC can report before considering the temperature as invalid
 static const int8_t TEMPERATURE_MINIMUM = -60;  // Same for the minimum, eg. 0x80 (-128) is a placeholder
+static const int8_t TEMPERATURE_NAN = 127;      // Signal temporarily unavailable temperature (e.g. outside unit is off)
 
 enum class CommandType { Normal, Response };
 

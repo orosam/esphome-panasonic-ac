@@ -538,6 +538,7 @@ void PanasonicACCNT::set_data(bool set) {
       }
 
       if (this->outside_temperature_sensor_ != nullptr) {
+        ESP_LOGV(TAG, "Outside temperature is enabled");
         if (this->rx_buffer_[19] != 0x80)
           this->update_outside_temperature((int8_t) this->rx_buffer_[19]);
         else if (this->rx_buffer_[22] != 0x80)
